@@ -28,7 +28,7 @@ jobs:
       github.event.action == 'ci-tinker' ||
       github.event.action == 'ci-all'
     name: Tinker (Python ${{ matrix.python-version }}, ${{ matrix.setup-script }})
-    runs-on: [self-hosted, 1ES.Pool=agl-runner-cpu]
+    runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy:
       matrix:

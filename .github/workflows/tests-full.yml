@@ -43,7 +43,7 @@ jobs:
           - id: agentops
             display-name: AgentOps
             pytest-mark: 'agentops'  # including agentops+litellm tests here
-            runs-on: [self-hosted, 1ES.Pool=agl-runner-gpu]
+            runs-on: ubuntu-latest
             has-gpu: true
           # Similar for Weave.
           - id: weave
@@ -55,7 +55,7 @@ jobs:
           - id: gpu
             display-name: GPU required
             pytest-mark: '(gpu or llmproxy) and not agentops'
-            runs-on: [self-hosted, 1ES.Pool=agl-runner-gpu]
+            runs-on: ubuntu-latest
             has-gpu: true
           # Other uncovered tests
           - id: others
@@ -124,7 +124,6 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
-          cache: 'npm'
           cache-dependency-path: dashboard/package-lock.json
       - name: Install JavaScript dependencies
         run: cd dashboard && npm ci
@@ -160,7 +159,7 @@ jobs:
       github.event.action == 'ci-all'
     name: Minimal Examples with Python ${{ matrix.python-version }} (${{ matrix.setup-script }})
 
-    runs-on: [self-hosted, 1ES.Pool=agl-runner-gpu]
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       matrix:

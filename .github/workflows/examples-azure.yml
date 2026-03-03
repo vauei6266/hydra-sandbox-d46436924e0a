@@ -28,7 +28,7 @@ jobs:
       github.event.action == 'ci-azure' ||
       github.event.action == 'ci-all'
     name: Azure (Python ${{ matrix.python-version }}, ${{ matrix.setup-script }})
-    runs-on: [self-hosted, 1ES.Pool=agl-runner-cpu]
+    runs-on: ubuntu-latest
     timeout-minutes: 400
     strategy:
       matrix:
